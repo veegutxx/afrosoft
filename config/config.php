@@ -29,8 +29,8 @@ define('APP_BASE_PATH', $detectedBasePath);
 // MySQL / MariaDB Configuration (override via environment variables or edit directly for MAMP)
 define('DB_HOST', getenv('DB_HOST') ?: '127.0.0.1');
 define('DB_PORT', getenv('DB_PORT') ?: '3306'); // On default MAMP macOS, MySQL port is often 8889 (or 3306 if configured)
-define('DB_NAME', getenv('DB_NAME') ?: 'afrosoft_cms');
-define('DB_USER', getenv('DB_USER') ?: 'afrosoft_user'); // On default MAMP, user is 'root'
+define('DB_NAME', getenv('DB_NAME') ?: 'inungu_afrosoft'); // On default MAMP, database name is 'afrosoft'
+define('DB_USER', getenv('DB_USER') ?: 'inungu_afrosoft'); // On default MAMP, user is 'root'
 define('DB_PASS', getenv('DB_PASS') ?: 'AfroSoft#2026!'); // On default MAMP, password is 'root'
 
 // Upload directory
