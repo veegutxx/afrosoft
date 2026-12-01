@@ -4,6 +4,7 @@
   "description": "Website revamp and CMS for  Afrosoft Holdings",
   "main": "index.js",
   "scripts": {
+    "dev": "tailwindcss -i ./src/css/input.css -o ./assets/css/app.css --watch",
     "build:css": "tailwindcss -i ./src/css/input.css -o ./assets/css/app.css --minify",
     "watch:css": "tailwindcss -i ./src/css/input.css -o ./assets/css/app.css --watch"
   },

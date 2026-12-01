@@ -10,7 +10,13 @@ function e(?string $str): string
 
 function app_url(string $path = '/'): string
 {
+    if (preg_match('#^(https?:)?//#i', $path) || str_starts_with($path, '#') || str_starts_with($path, 'mailto:') || str_starts_with($path, 'tel:')) {
+        return $path;
+    }
     $base = APP_BASE_PATH;
+    if ($base !== '' && ($path === $base || str_starts_with($path, $base . '/'))) {
+        return $path;
+    }
     if ($path === '' || $path === '/') {
         return $base . '/';
     }
