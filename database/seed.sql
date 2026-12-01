@@ -196,18 +196,31 @@ CREATE TABLE IF NOT EXISTS `activity_logs` (
 -- SEED DATA
 -- ============================================================================
 
-TRUNCATE TABLE `activity_logs`;
-TRUNCATE TABLE `page_sections`;
-TRUNCATE TABLE `inquiry_notes`;
-TRUNCATE TABLE `inquiries`;
-TRUNCATE TABLE `careers`;
-TRUNCATE TABLE `accolades`;
-TRUNCATE TABLE `team_members`;
-TRUNCATE TABLE `projects`;
-TRUNCATE TABLE `services`;
-TRUNCATE TABLE `hero_slides`;
-TRUNCATE TABLE `site_settings`;
-TRUNCATE TABLE `admin_users`;
+DELETE FROM `activity_logs`;
+DELETE FROM `page_sections`;
+DELETE FROM `inquiry_notes`;
+DELETE FROM `inquiries`;
+DELETE FROM `job_applications`;
+DELETE FROM `careers`;
+DELETE FROM `accolades`;
+DELETE FROM `team_members`;
+DELETE FROM `projects`;
+DELETE FROM `services`;
+DELETE FROM `hero_slides`;
+DELETE FROM `site_settings`;
+DELETE FROM `admin_users`;
+
+ALTER TABLE `activity_logs` AUTO_INCREMENT = 1;
+ALTER TABLE `inquiry_notes` AUTO_INCREMENT = 1;
+ALTER TABLE `inquiries` AUTO_INCREMENT = 1;
+ALTER TABLE `job_applications` AUTO_INCREMENT = 1;
+ALTER TABLE `careers` AUTO_INCREMENT = 1;
+ALTER TABLE `accolades` AUTO_INCREMENT = 1;
+ALTER TABLE `team_members` AUTO_INCREMENT = 1;
+ALTER TABLE `projects` AUTO_INCREMENT = 1;
+ALTER TABLE `services` AUTO_INCREMENT = 1;
+ALTER TABLE `hero_slides` AUTO_INCREMENT = 1;
+ALTER TABLE `admin_users` AUTO_INCREMENT = 1;
 
 -- Data for table `admin_users` (1 rows)
 INSERT INTO `admin_users` (`id`, `full_name`, `email`, `password_hash`, `role`, `avatar_initials`, `last_login_at`, `created_at`, `updated_at`) VALUES
