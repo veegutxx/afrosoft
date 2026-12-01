@@ -36,10 +36,12 @@ A full-stack redesign and custom Content Management System for **Afrosoft Holdin
 ## Local Setup & Commands
 
 1. **Configure MySQL** in `config/config.php` (or via environment variables `DB_HOST`, `DB_NAME`, `DB_USER`, `DB_PASS`).
-2. **Migrate & Seed Database**:
-   ```bash
-   php database/seed.php
-   ```
+2. **Migrate & Seed Database** (choose either option):
+   - **Option A — phpMyAdmin / MAMP (Recommended)**: Import `database/seed.sql` directly in phpMyAdmin (creates `afrosoft_cms`, all tables, and all seed data in one step).
+   - **Option B — PHP CLI**:
+     ```bash
+     php database/seed.php
+     ```
 3. **Compile Tailwind CSS**:
    ```bash
    npm install
