@@ -63,7 +63,7 @@
   }
 
   /* ----------------------------------------------------------------------
-   * 3. Transparent-Before-Scroll Navbar & Scroll Progress Indicator
+   * 3. Smooth RAF-Optimized Transparent-to-Solid Navbar & Scroll Progress
    * ---------------------------------------------------------------------- */
   function initNavbarAndScroll() {
     const nav = document.getElementById('site-navbar');
@@ -78,12 +78,24 @@
       });
     }
 
-    const updateScrollState = () => {
+    let isScrolled = false;
+    let ticking = false;
+
+    const applyScrollState = () => {
+      ticking = false;
       const y = window.scrollY || window.pageYOffset;
+
       if (nav) {
-        const scrolled = y > 36;
-        nav.classList.toggle('is-scrolled', scrolled);
-        nav.classList.toggle('is-transparent', !scrolled);
+        // Hysteresis prevents rapid flicker around the threshold
+        if (!isScrolled && y > 48) {
+          isScrolled = true;
+          nav.classList.add('is-scrolled');
+          nav.classList.remove('is-transparent');
+        } else if (isScrolled && y < 20) {
+          isScrolled = false;
+          nav.classList.remove('is-scrolled');
+          nav.classList.add('is-transparent');
+        }
       }
 
       if (progressBar) {
@@ -93,29 +105,30 @@
       }
     };
 
-    window.addEventListener('scroll', updateScrollState, { passive: true });
-    updateScrollState();
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(applyScrollState);
+      }
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    applyScrollState();
   }
 
   /* ----------------------------------------------------------------------
-   * 4. 100vh Hero Carousel with Progress Timer & 3D Canvas Ripple Sync
+   * 4. 100vh Seamless Hero Carousel (Autoplay + 3D Silk Wave Pulse Sync)
    * ---------------------------------------------------------------------- */
   function initHeroCarousel() {
     const root = document.querySelector('[data-hero-carousel]');
     if (!root) return;
 
     const slides = Array.from(root.querySelectorAll('[data-hero-slide]'));
-    const dots = Array.from(root.querySelectorAll('[data-hero-dot]'));
-    const prevBtn = root.querySelector('[data-hero-prev]');
-    const nextBtn = root.querySelector('[data-hero-next]');
-    const progressFill = root.querySelector('[data-hero-progress]');
-    const counterEl = root.querySelector('[data-hero-counter]');
-
     if (slides.length <= 1) return;
 
     let activeIndex = 0;
     let paused = false;
-    const duration = 7000;
+    const duration = 6800;
     let elapsed = 0;
     let lastTick = performance.now();
 
@@ -125,26 +138,11 @@
         slide.classList.toggle('is-active', i === activeIndex);
         slide.setAttribute('aria-hidden', String(i !== activeIndex));
       });
-      dots.forEach((dot, i) => {
-        dot.classList.toggle('is-active', i === activeIndex);
-        dot.classList.toggle('bg-afro-red', i === activeIndex);
-        dot.classList.toggle('border-afro-red', i === activeIndex);
-        dot.classList.toggle('bg-white/10', i !== activeIndex);
-        dot.classList.toggle('border-white/30', i !== activeIndex);
-        dot.setAttribute('aria-selected', String(i === activeIndex));
-      });
-      if (counterEl) {
-        counterEl.textContent = String(activeIndex + 1).padStart(2, '0') + ' / ' + String(slides.length).padStart(2, '0');
-      }
       elapsed = 0;
       if (window.AfroHeroCanvas && typeof window.AfroHeroCanvas.pulse === 'function') {
         window.AfroHeroCanvas.pulse(activeIndex);
       }
     }
-
-    if (prevBtn) prevBtn.addEventListener('click', () => showSlide(activeIndex - 1));
-    if (nextBtn) nextBtn.addEventListener('click', () => showSlide(activeIndex + 1));
-    dots.forEach((dot, i) => dot.addEventListener('click', () => showSlide(i)));
 
     root.addEventListener('mouseenter', () => { paused = true; });
     root.addEventListener('mouseleave', () => { paused = false; lastTick = performance.now(); });
@@ -152,9 +150,6 @@
     function tick(now) {
       if (!paused && !document.hidden) {
         elapsed += now - lastTick;
-        if (progressFill) {
-          progressFill.style.width = Math.min(100, (elapsed / duration) * 100) + '%';
-        }
         if (elapsed >= duration) {
           showSlide(activeIndex + 1);
         }
@@ -165,6 +160,70 @@
 
     showSlide(0);
     requestAnimationFrame(tick);
+  }
+
+  /* ----------------------------------------------------------------------
+   * 4B. Manual Static Carousels (Services 3+20% peek & Accolades Carousel)
+   * ---------------------------------------------------------------------- */
+  function initStaticCarousels() {
+    document.querySelectorAll('[data-static-carousel]').forEach((root) => {
+      const viewport = root.querySelector('[data-carousel-viewport]');
+      const track = root.querySelector('[data-carousel-track]');
+      const prevBtn = root.querySelector('[data-carousel-prev]');
+      const nextBtn = root.querySelector('[data-carousel-next]');
+      if (!viewport || !track) return;
+
+      const cards = Array.from(track.children);
+      if (!cards.length) return;
+
+      let currentIndex = 0;
+
+      function getStepAndMax() {
+        const cardRect = cards[0].getBoundingClientRect();
+        const style = window.getComputedStyle(track);
+        const gap = parseFloat(style.columnGap || style.gap || '24') || 24;
+        const step = cardRect.width + gap;
+        const maxOffset = Math.max(0, track.scrollWidth - viewport.clientWidth);
+        const maxIndex = step > 0 ? Math.ceil(maxOffset / step) : 0;
+        return { step, maxOffset, maxIndex };
+      }
+
+      function update() {
+        const { step, maxOffset, maxIndex } = getStepAndMax();
+        currentIndex = Math.max(0, Math.min(currentIndex, maxIndex));
+        const offset = Math.min(currentIndex * step, maxOffset);
+        track.style.transform = 'translate3d(-' + offset + 'px, 0, 0)';
+
+        if (prevBtn) {
+          const atStart = offset <= 1;
+          prevBtn.disabled = atStart;
+          prevBtn.classList.toggle('opacity-40', atStart);
+          prevBtn.classList.toggle('cursor-not-allowed', atStart);
+        }
+        if (nextBtn) {
+          const atEnd = offset >= maxOffset - 2;
+          nextBtn.disabled = atEnd;
+          nextBtn.classList.toggle('opacity-40', atEnd);
+          nextBtn.classList.toggle('cursor-not-allowed', atEnd);
+        }
+      }
+
+      if (prevBtn) {
+        prevBtn.addEventListener('click', () => {
+          currentIndex -= 1;
+          update();
+        });
+      }
+      if (nextBtn) {
+        nextBtn.addEventListener('click', () => {
+          currentIndex += 1;
+          update();
+        });
+      }
+
+      window.addEventListener('resize', update);
+      requestAnimationFrame(update);
+    });
   }
 
   /* ----------------------------------------------------------------------
@@ -307,6 +366,7 @@
     initThemeToggle();
     initNavbarAndScroll();
     initHeroCarousel();
+    initStaticCarousels();
     initScrollAnimations();
     initAjaxContactForms();
     initLiveReloadSync();

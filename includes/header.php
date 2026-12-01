@@ -62,10 +62,10 @@ $navLinks = [
   <!-- Crisp 2px solid crimson scroll reading progress indicator -->
   <div id="scroll-progress-bar" aria-hidden="true"></div>
 
-  <!-- Transparent-before-scroll Fixed Header -->
-  <header id="site-navbar" class="site-navbar is-transparent fixed top-0 inset-x-0 z-50 border-b">
+  <!-- Seamless Transparent-before-scroll Fixed Header (zero dividing line before scroll) -->
+  <header id="site-navbar" class="site-navbar is-transparent fixed top-0 inset-x-0 z-50 border-b border-transparent">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <div class="flex h-20 items-center justify-between gap-4">
+      <div class="nav-inner-row flex h-24 [.is-scrolled_&]:h-[72px] items-center justify-between gap-4">
         <!-- Brand Logo (Swaps white <-> color cleanly based on scroll & theme) -->
         <a href="<?= e(app_url('/')) ?>" class="flex items-center gap-3 shrink-0 group" aria-label="<?= e($siteName) ?> Home">
           <img

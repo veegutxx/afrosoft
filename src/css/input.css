@@ -139,25 +139,83 @@
   }
 }
 
-/* Navbar transparent-to-solid state transitions */
+/* Navbar seamless transparent-to-solid transition (no divider line when transparent) */
 .site-navbar {
-  transition: background-color 260ms ease, border-color 260ms ease, padding 260ms ease, color 260ms ease;
+  will-change: background-color, border-color, box-shadow;
+  transition:
+    background-color 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    backdrop-filter 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.site-navbar .nav-inner-row {
+  transition: height 480ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .site-navbar.is-transparent {
-  background-color: transparent;
-  border-bottom-color: rgba(255, 255, 255, 0.12);
+  background-color: rgba(11, 13, 40, 0);
+  border-bottom-color: transparent;
+  box-shadow: none;
+  backdrop-filter: blur(0px);
 }
 
 .site-navbar.is-scrolled {
   background-color: rgba(255, 255, 255, 0.96);
   border-bottom-color: #e3e6ee;
-  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 16px rgba(24, 27, 76, 0.05);
+  backdrop-filter: blur(12px);
 }
 
 .dark .site-navbar.is-scrolled {
-  background-color: rgba(8, 10, 32, 0.96);
+  background-color: rgba(8, 10, 32, 0.95);
   border-bottom-color: #202558;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+}
+
+/* Smooth static carousel track & 3.2-card desktop peek layout */
+.carousel-viewport {
+  overflow: hidden;
+}
+
+.carousel-track {
+  display: flex;
+  gap: 1.5rem;
+  transition: transform 560ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.service-carousel-card {
+  flex: 0 0 86%;
+}
+
+@media (min-width: 640px) {
+  .service-carousel-card {
+    flex: 0 0 calc((100% - 1.5rem) / 1.8);
+  }
+}
+
+@media (min-width: 1024px) {
+  /* Shows 3 full cards + ~20% peek of the 4th card */
+  .service-carousel-card {
+    flex: 0 0 calc((100% - 3rem) / 3.22);
+  }
+}
+
+.accolade-carousel-card {
+  flex: 0 0 85%;
+}
+
+@media (min-width: 640px) {
+  .accolade-carousel-card {
+    flex: 0 0 calc((100% - 1.5rem) / 2);
+  }
+}
+
+@media (min-width: 1024px) {
+  .accolade-carousel-card {
+    flex: 0 0 calc((100% - 3rem) / 3.22);
+  }
 }
 
 /* Top scroll reading progress bar (solid crimson, zero gradient) */

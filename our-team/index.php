@@ -30,7 +30,7 @@ require dirname(__DIR__) . '/includes/header.php';
     <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5 pb-8 mb-10 border-b border-afro-gray-border dark:border-[#1e2352]">
       <div class="flex flex-wrap items-center gap-2" id="team-dept-filters">
         <button type="button" data-dept="all" class="team-filter-btn rounded-lg px-4 py-2 border border-afro-blue bg-afro-blue text-white text-xs font-semibold tracking-wide dark:border-afro-red dark:bg-afro-red">
-          All (<?= count($team) ?>)
+          All
         </button>
         <?php foreach ($departments as $dept): ?>
           <button type="button" data-dept="<?= e($dept) ?>" class="team-filter-btn rounded-lg px-4 py-2 border border-afro-gray-border bg-white text-afro-blue text-xs font-medium tracking-wide hover:border-afro-blue dark:border-[#242a63] dark:bg-afro-blue-surface dark:text-slate-200">

@@ -31,7 +31,7 @@ require dirname(__DIR__) . '/includes/header.php';
     <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5 pb-8 mb-10 border-b border-afro-gray-border dark:border-[#1e2352]">
       <div class="flex flex-wrap items-center gap-2" id="project-category-filters" role="group" aria-label="Filter by domain">
         <button type="button" data-cat="all" class="project-filter-btn rounded-lg px-4 py-2 border border-afro-blue bg-afro-blue text-white text-xs font-semibold tracking-wide transition-colors dark:border-afro-red dark:bg-afro-red">
-          All Systems (<?= count($projects) ?>)
+          All Systems
         </button>
         <?php foreach ($categories as $cat): ?>
           <button type="button" data-cat="<?= e($cat) ?>" class="project-filter-btn rounded-lg px-4 py-2 border border-afro-gray-border bg-white text-afro-blue text-xs font-medium tracking-wide transition-colors hover:border-afro-blue dark:border-[#242a63] dark:bg-afro-blue-surface dark:text-slate-200 dark:hover:border-afro-red">
@@ -45,7 +45,7 @@ require dirname(__DIR__) . '/includes/header.php';
         <input
           type="search"
           id="project-live-search"
-          placeholder="Filter by system or tech..."
+          placeholder="Filter by system or sector..."
           class="arch-input pl-10 py-2.5 text-xs"
         >
       </div>
@@ -145,9 +145,8 @@ require dirname(__DIR__) . '/includes/header.php';
         foreach ($stack as $i => $tech):
       ?>
         <div class="arch-card p-5 reveal-up" data-delay="<?= ($i % 6) * 45 ?>">
-          <div class="font-mono text-[10px] text-afro-red font-semibold uppercase tracking-widest mb-2"><?= str_pad((string)($i + 1), 2, '0', STR_PAD_LEFT) ?></div>
           <div class="font-display text-sm font-bold text-afro-blue dark:text-white"><?= e($tech[0]) ?></div>
-          <div class="mt-1 text-xs text-slate-500 dark:text-slate-400"><?= e($tech[1]) ?></div>
+          <div class="mt-1.5 text-xs text-slate-500 dark:text-slate-400"><?= e($tech[1]) ?></div>
         </div>
       <?php endforeach; ?>
     </div>

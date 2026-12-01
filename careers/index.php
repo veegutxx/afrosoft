@@ -83,7 +83,7 @@ require dirname(__DIR__) . '/includes/header.php';
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
     <div class="flex items-center justify-between mb-8">
       <p class="text-xs font-semibold uppercase tracking-wider text-afro-gray">
-        Showing <span id="jobs-count" class="text-afro-blue dark:text-white font-bold"><?= count($jobs) ?></span> Open Positions
+        Open Positions
       </p>
       <span class="text-xs text-slate-500">HR Desk: <?= e(setting($siteSettings, 'hr_email', 'hr@afrosoft.co.zw')) ?></span>
     </div>
@@ -286,7 +286,7 @@ $extraScripts = <<<'JS'
       const res = await fetch(cfg.basePath + '/api/public.php?' + qs.toString());
       const json = await res.json();
       if (!json.success) return;
-      countEl.textContent = json.data.length;
+      if (countEl) countEl.textContent = json.data.length;
       if (!json.data.length) {
         list.innerHTML = '<div class="border border-afro-gray-border p-12 text-center dark:border-[#242a63]"><p class="font-display text-lg font-bold text-afro-blue dark:text-white">No open roles match your filter.</p><p class="mt-2 text-sm text-slate-500">Reset filters or send a speculative CV to hr@afrosoft.co.zw.</p></div>';
       } else {
