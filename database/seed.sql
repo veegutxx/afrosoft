@@ -8,8 +8,7 @@ SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 SET NAMES utf8mb4;
 SET FOREIGN_KEY_CHECKS = 0;
 
-CREATE DATABASE IF NOT EXISTS `afrosoft_cms` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE `afrosoft_cms`;
+-- Select your target database (e.g. `inungutech_afrosoft` on cPanel or `afrosoft` on MAMP) in phpMyAdmin before importing.
 
 -- Afrosoft Holdings Redesign & CMS MySQL Schema
 -- Engine: InnoDB | Charset: utf8mb4
